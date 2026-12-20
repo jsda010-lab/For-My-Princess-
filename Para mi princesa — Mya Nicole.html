@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi princesa — Mya Nicole</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografías elegantes: Cormorant Garamond / Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            rosePastel: '#fdf2f6',
+            roseSoft: '#f9dce6',
+            roseDeep: '#c95d84',
+            goldAccent: '#d4af37',
+            silverAccent: '#b8c0cc',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estética base con degradado rosa pastel, destellos dorados y plateados */
+    :root {
+      --bg-gradient: radial-gradient(circle at 15% 15%, #fff5f8 0%, #fde8f0 42%, #f5eef8 78%, #eef2f7 100%);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --gold-border: rgba(212, 175, 55, 0.42);
+      --silver-border: rgba(184, 192, 204, 0.55);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: #4a2c38;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Tarjetas cristalinas con borde sutil dorado/plateado */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 14px 36px -12px rgba(201, 93, 132, 0.16),
+        inset 0 0 0 1px var(--gold-border);
+    }
+
+    .silver-ring {
+      box-shadow:
+        0 10px 28px -10px rgba(120, 132, 150, 0.25),
+        inset 0 0 0 1px var(--silver-border);
+    }
+
+    /* Texto con brillo dorado suave */
+    .gold-text {
+      background: linear-gradient(120deg, #b8862d 0%, #e5c158 48%, #9ea8b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Lluvia de símbolos al abrir el sobre */
+    #symbol-rain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .falling-symbol {
+      position: absolute;
+      top: -60px;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: symbolFall linear forwards;
+      filter: drop-shadow(0 4px 10px rgba(201, 93, 132, 0.22));
+    }
+
+    @keyframes symbolFall {
+      0% {
+        transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate3d(var(--drift, 40px), calc(100vh + 90px), 0) rotate(var(--spin, 260deg)) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    /* Animación de entrada para el sobre */
+    .envelope-flap {
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: top center;
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Polaroid 3D flip */
+    .polaroid-scene {
+      perspective: 1100px;
+    }
+
+    .polaroid-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .polaroid-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Animación suave para razones del frasco */
+    @keyframes popReason {
+      0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .reason-pop {
+      animation: popReason 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pulso suave del botón "Presiona cuando me extrañes" */
+    @keyframes softGlow {
+      0%, 100% { box-shadow: 0 10px 28px -6px rgba(201, 93, 132, 0.45), 0 0 0 0 rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 14px 36px -6px rgba(201, 93, 132, 0.62), 0 0 0 10px rgba(212, 175, 55, 0); }
+    }
+
+    .miss-btn-glow {
+      animation: softGlow 2.8s ease-in-out infinite;
+    }
+
+    /* Ondas del reproductor ambiental */
+    .eq-bar {
+      width: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #c95d84, #e5c158);
+      animation: eqBounce 1.1s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    .eq-paused .eq-bar { animation-play-state: paused; height: 6px !important; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 7px; }
+      50% { height: 22px; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-pink-200 selection:text-pink-950">
+
+  <!-- Capa de lluvia animada de símbolos (🩷, 👑, 🍓, 🌙) -->
+  <div id="symbol-rain-layer" aria-hidden="true"></div>
+
+  <!-- Barra superior de navegación discreta (visible tras abrir el sobre) -->
+  <header id="top-nav" class="hidden sticky top-0 z-40 backdrop-blur-md bg-white/65 border-b border-pink-200/70">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <a href="#sec-sobre" class="font-serif italic text-lg sm:text-xl text-pink-900 font-semibold truncate">
+        🩷 Para mi princesa
+      </a>
+      <nav class="hidden md:flex items-center gap-5 text-xs uppercase tracking-widest text-pink-900/75">
+        <a href="#sec-contador" class="hover:text-pink-600 transition">Tiempo</a>
+        <a href="#sec-historia" class="hover:text-pink-600 transition">Historia</a>
+        <a href="#sec-frasco" class="hover:text-pink-600 transition">Frasco</a>
+        <a href="#sec-diccionario" class="hover:text-pink-600 transition">Diccionario</a>
+        <a href="#sec-polaroids" class="hover:text-pink-600 transition">Polaroids</a>
+        <a href="#sec-playlists" class="hover:text-pink-600 transition">Playlists</a>
+        <a href="#sec-carta" class="hover:text-pink-600 transition">Carta</a>
+      </nav>
+      <button
+        type="button"
+        id="nav-rain-btn"
+        class="px-3 py-1.5 rounded-full text-xs font-medium bg-gradient-to-r from-pink-500 to-rose-400 text-white shadow hover:opacity-95 active:scale-95 transition"
+        title="Lluvia de símbolos"
+      >
+        🩷 👑 🍓 🌙
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+    <!-- =====================================================================
+         SECCIÓN 1: SOBRE INTERACTIVO DE BIENVENIDA + "VÁMONOS A MARTE"
+         ===================================================================== -->
+    <section id="sec-sobre" class="relative pt-2 sm:pt-6">
+      <div class="text-center mb-8">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-pink-700/80 mb-2">
+          Un rincón hecho con amor
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl font-bold text-pink-950 leading-tight">
+          Para mi princesa <span class="gold-text italic">— Mya Nicole</span>
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-pink-900/75">
+          Dedicado a <span class="font-medium text-pink-900">Mya Nicole Favela Pérez</span> · Firmado por <span class="font-medium text-pink-900">José Sebastian Díaz Álvarez</span>
+        </p>
+      </div>
+
+      <!-- Sobre interactivo -->
+      <div id="envelope-wrapper" class="max-w-xl mx-auto">
+        <div
+          id="envelope-card"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir sobre de bienvenida"
+          class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden cursor-pointer transition hover:scale-[1.01] active:scale-[0.99]"
+        >
+          <!-- Adorno superior dorado/plateado -->
+          <div class="flex items-center justify-center gap-3 text-xl sm:text-2xl mb-4">
+            <span>🩷</span><span>👑</span><span>🍓</span><span>🌙</span>
+          </div>
+
+          <div class="relative mx-auto max-w-md rounded-2xl bg-gradient-to-br from-pink-100 via-rose-50 to-amber-50/70 border border-amber-300/60 p-7 sm:p-9 shadow-inner">
+            <!-- Sello -->
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-500 via-rose-400 to-amber-300 p-[2px] shadow-lg">
+              <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-2xl">
+                💌
+              </div>
+            </div>
+            <p class="font-serif italic text-2xl sm:text-3xl text-pink-950 mb-2">
+              Toca para abrir tu sobre
+            </p>
+            <p class="text-xs sm:text-sm text-pink-800/80 mb-5">
+              Al abrirlo comenzará la lluvia de símbolos y la melodía inspirada en <strong>“Vámonos a Marte”</strong>.
+            </p>
+            <span class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white text-sm font-medium shadow-md">
+              Abrir con cariño ✨
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de reproducción / enlace tras abrir el sobre -->
+      <div id="music-banner" class="hidden max-w-2xl mx-auto mt-6 glass-card rounded-2xl p-4 sm:p-5 silver-ring">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <button
+              type="button"
+              id="audio-toggle-btn"
+              class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-amber-400 text-white flex items-center justify-center shadow-md hover:opacity-95 active:scale-95 transition shrink-0"
+              aria-label="Reproducir o pausar melodía ambiental"
+            >
+              <span id="audio-icon" class="text-lg">⏸</span>
+            </button>
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-amber-700 font-semibold">
+                Canción favorita de Mya
+              </p>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-pink-950 leading-snug">
+                Vámonos a Marte — <span class="italic font-normal">Kevin Kaarl</span>
+              </h2>
+              <div id="eq-indicator" class="flex items-end gap-1 h-6 mt-1">
+                <span class="eq-bar" style="height:14px"></span>
+                <span class="eq-bar" style="height:22px"></span>
+                <span class="eq-bar" style="height:11px"></span>
+                <span class="eq-bar" style="height:18px"></span>
+                <span class="text-[11px] text-pink-800/75 ml-2 self-center">
+                  Melodía suave Web Audio (sin MP3 local)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              href="https://open.spotify.com/search/V%C3%A1monos%20a%20Marte%20Kevin%20Kaarl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-full bg-[#1DB954] text-white text-xs sm:text-sm font-medium shadow hover:brightness-105 transition"
+            >
+              Spotify
+            </a>
+            <a
+              href="https://www.youtube.com/results?search_query=Vamonos+a+Marte+Kevin+Kaarl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-4 py-2 rounded-full bg-white/90 border border-pink-200 text-pink-900 text-xs sm:text-sm font-medium hover:bg-pink-50 transition"
+            >
+              YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 2: CONTADOR DE TIEMPO EN VIVO (12/12 a las 12:12)
+         ===================================================================== -->
+    <section id="sec-contador" class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+      <p class="text-xs uppercase tracking-[0.22em] text-pink-700/80 mb-2">
+        Desde que me declaré · 12 de diciembre a las 12:12
+      </p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pink-950 mb-6">
+        Nuestro tiempo contando 🌙
+      </h2>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-3xl mx-auto">
+        <div class="rounded-2xl bg-white/80 border border-pink-200/80 p-4 sm:p-6 silver-ring">
+          <div id="cd-days" class="font-serif text-4xl sm:text-5xl font-bold gold-text">00</div>
+          <div class="text-xs uppercase tracking-widest text-pink-800/75 mt-1">Días</div>
+        </div>
+        <div class="rounded-2xl bg-white/80 border border-pink-200/80 p-4 sm:p-6 silver-ring">
+          <div id="cd-hours" class="font-serif text-4xl sm:text-5xl font-bold gold-text">00</div>
+          <div class="text-xs uppercase tracking-widest text-pink-800/75 mt-1">Horas</div>
+        </div>
+        <div class="rounded-2xl bg-white/80 border border-pink-200/80 p-4 sm:p-6 silver-ring">
+          <div id="cd-minutes" class="font-serif text-4xl sm:text-5xl font-bold gold-text">00</div>
+          <div class="text-xs uppercase tracking-widest text-pink-800/75 mt-1">Minutos</div>
+        </div>
+        <div class="rounded-2xl bg-white/80 border border-pink-200/80 p-4 sm:p-6 silver-ring">
+          <div id="cd-seconds" class="font-serif text-4xl sm:text-5xl font-bold gold-text">00</div>
+          <div class="text-xs uppercase tracking-widest text-pink-800/75 mt-1">Segundos</div>
+        </div>
+      </div>
+
+      <p id="cd-note" class="mt-5 text-xs sm:text-sm text-pink-800/75 italic">
+        12/12 a las 12:12 — el instante en que todo empezó.
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 3: LÍNEA DEL TIEMPO INTERACTIVA (4 MOMENTOS CLAVE)
+         ===================================================================== -->
+    <section id="sec-historia">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.22em] text-pink-700/80 mb-1">Recuerdos que brillan</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-pink-950">Nuestra línea del tiempo</h2>
+      </div>
+
+      <!-- Pestañas interactivas -->
+      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6" role="tablist" aria-label="Momentos clave">
+        <button type="button" data-tl="0" class="tl-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition border bg-gradient-to-r from-pink-500 to-rose-400 text-white border-transparent shadow">
+          31 oct · Fiestas de Octubre
+        </button>
+        <button type="button" data-tl="1" class="tl-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition border bg-white/80 text-pink-900 border-pink-200 hover:bg-pink-50">
+          15 nov · Cine
+        </button>
+        <button type="button" data-tl="2" class="tl-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition border bg-white/80 text-pink-900 border-pink-200 hover:bg-pink-50">
+          11 dic · Casita de jengibre
+        </button>
+        <button type="button" data-tl="3" class="tl-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition border bg-white/80 text-pink-900 border-pink-200 hover:bg-pink-50">
+          18 dic · Tu cumpleaños
+        </button>
+      </div>
+
+      <!-- Tarjeta activa de la línea del tiempo -->
+      <div id="tl-detail" class="glass-card rounded-3xl p-6 sm:p-9 max-w-3xl mx-auto transition-all">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <span id="tl-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-100 text-pink-800 text-xs font-semibold w-fit">
+            🐿️ 31 de octubre
+          </span>
+          <span class="text-xs text-amber-700 font-medium tracking-wide">Momento inolvidable</span>
+        </div>
+        <h3 id="tl-title" class="font-serif text-2xl sm:text-4xl font-bold text-pink-950 mb-3">
+          Fiestas de Octubre — Alvin y Brittany
+        </h3>
+        <p id="tl-desc" class="text-sm sm:text-base text-pink-900/85 leading-relaxed">
+          Nuestra primera salida juntos, combinando ropa como Alvin y Brittany de Alvin y las ardillas. Entre luces, risas y complicidad, ese día quedó grabado para siempre.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 4: FRASCO DE RAZONES POR LAS QUE LA AMA
+         ===================================================================== -->
+    <section id="sec-frasco" class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+      <p class="text-xs uppercase tracking-[0.22em] text-pink-700/80 mb-1">10 motivos reales</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pink-950 mb-6">
+        Frasco de razones por las que te amo 🫙
+      </h2>
+
+      <div class="max-w-xl mx-auto space-y-5">
+        <div class="rounded-3xl bg-gradient-to-b from-white/90 to-pink-50/90 border-2 border-amber-300/60 p-6 sm:p-8 shadow-inner min-h-[155px] flex flex-col items-center justify-center">
+          <span id="jar-emoji" class="text-3xl mb-2">🩷</span>
+          <p id="jar-word" class="font-serif text-3xl sm:text-4xl font-bold text-pink-900 reason-pop">
+            Cariñosa
+          </p>
+          <p id="jar-phrase" class="text-sm sm:text-base text-pink-800/85 mt-2 max-w-md">
+            Porque cada abrazo y cada detalle tuyo hacen que todo se sienta más cálido y seguro.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="jar-btn"
+          class="px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-medium text-sm sm:text-base shadow-lg hover:brightness-105 active:scale-95 transition"
+        >
+          Sacar otra razón ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 5: DICCIONARIO SECRETO (APODOS + CÓDIGO 🍵🅰️🐄)
+         ===================================================================== -->
+    <section id="sec-diccionario">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.22em] text-pink-700/80 mb-1">Solo entre nosotros</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-pink-950">Diccionario secreto</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Apodos para ella -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7">
+          <h3 class="font-serif text-2xl font-bold text-pink-950 mb-4 flex items-center gap-2">
+            <span>👑</span> Apodos para Mya
+          </h3>
+          <ul class="space-y-2.5 text-sm sm:text-base">
+            <li class="flex items-center justify-between rounded-xl bg-white/75 px-4 py-2.5 border border-pink-100">
+              <span class="font-medium text-pink-950">Mya Nutella</span>
+              <span class="text-xs text-pink-700/80">Dulzura pura</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-white/75 px-4 py-2.5 border border-pink-100">
+              <span class="font-medium text-pink-950">Mi niña</span>
+              <span class="text-xs text-pink-700/80">Ternura diaria</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-white/75 px-4 py-2.5 border border-pink-100">
+              <span class="font-medium text-pink-950">Mi fresita de chocolate</span>
+              <span class="text-xs text-pink-700/80">🍓 + 🍫</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-white/75 px-4 py-2.5 border border-pink-100">
+              <span class="font-medium text-pink-950">Mi lunita</span>
+              <span class="text-xs text-pink-700/80">🌙 En mis noches</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-gradient-to-r from-pink-100 to-amber-100/80 px-4 py-3 border border-amber-300/70">
+              <span class="font-serif italic text-xl font-bold text-pink-950">“mi princesa”</span>
+              <span class="text-xs font-semibold text-amber-800">El más especial</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Apodos para él -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7">
+          <h3 class="font-serif text-2xl font-bold text-pink-950 mb-4 flex items-center gap-2">
+            <span>✨</span> Apodos para José Sebastian
+          </h3>
+          <ul class="space-y-2.5 text-sm sm:text-base">
+            <li class="flex items-center justify-between rounded-xl bg-white/75 px-4 py-2.5 border border-pink-100">
+              <span class="font-medium text-pink-950">Manzanito</span>
+              <span class="text-xs text-pink-700/80">Con cariño</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-white/75 px-4 py-2.5 border border-pink-100">
+              <span class="font-medium text-pink-950">Solecito</span>
+              <span class="text-xs text-pink-700/80">Luz de día</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-white/75 px-4 py-2.5 border border-pink-100">
+              <span class="font-medium text-pink-950">Mi niño</span>
+              <span class="text-xs text-pink-700/80">Cercanía</span>
+            </li>
+            <li class="flex items-center justify-between rounded-xl bg-gradient-to-r from-pink-100 to-amber-100/80 px-4 py-3 border border-amber-300/70">
+              <span class="font-serif italic text-xl font-bold text-pink-950">“mi principito”</span>
+              <span class="text-xs font-semibold text-amber-800">El más especial</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Código secreto 🍵🅰️🐄 -->
+      <div class="mt-6 glass-card rounded-3xl p-6 sm:p-8 text-center silver-ring">
+        <p class="text-xs uppercase tracking-[0.22em] text-amber-700 font-semibold mb-2">
+          Código secreto de amor
+        </p>
+        <div class="text-4xl sm:text-6xl mb-3 select-all" aria-label="Té A Vaca">
+          🍵🅰️🐄
+        </div>
+        <p class="max-w-2xl mx-auto text-sm sm:text-base text-pink-900/85 leading-relaxed">
+          No es una frase común, es nuestra forma bonita y única de decirnos que nos amamos. Para mí significa ese lenguaje cómplice que solo nosotros entendemos: un “te amo” disfrazado de ternura, juego y complicidad cotidiana.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 6: GALERÍA ESTILO POLAROID (4 FOTOS INTERACTIVAS)
+         ===================================================================== -->
+    <section id="sec-polaroids">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.22em] text-pink-700/80 mb-1">Toca cada foto para voltearla</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-pink-950">Galería Polaroid</h2>
+      </div>
+
+      <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Generadas por JS con ilustraciones SVG/Data-URI elegantes y notas secretas -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PLAYLISTS COMPARTIDAS DE SPOTIFY
+         ===================================================================== -->
+    <section id="sec-playlists" class="glass-card rounded-3xl p-6 sm:p-9">
+      <div class="text-center mb-7">
+        <p class="text-xs uppercase tracking-[0.22em] text-pink-700/80 mb-1">Banda sonora</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pink-950">Playlists compartidas 🎧</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <a
+          href="https://open.spotify.com/playlist/1FJniwWBL02cIrAa8jG3OZ?si=LJeh6-5pQqumPglaBOkgfA&utm_source=copy-link&pi=bDr-bDjxTbWBt&sci=spotify%3Acard-config%3A4pmlGL0aSkGQFvbYBEHZh0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-2xl bg-white/85 border border-pink-200 p-5 flex items-center justify-between gap-4 hover:border-pink-400 hover:shadow-md transition"
+        >
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-pink-600 font-semibold">Playlist de Mya</span>
+            <h3 class="font-serif text-2xl font-bold text-pink-950 mt-0.5">La que ella me hizo 🩷</h3>
+            <p class="text-xs text-pink-800/75 mt-1">Abrir en Spotify →</p>
+          </div>
+          <span class="w-12 h-12 rounded-full bg-[#1DB954]/15 text-[#15803d] flex items-center justify-center text-xl group-hover:scale-105 transition">
+            ♪
+          </span>
+        </a>
+
+        <a
+          href="https://open.spotify.com/playlist/0cLc1tAVofa8Z3gssTz8qQ?si=sP_2UVjCRFio4nuoS7apbA&utm_source=copy-link&pi=Jkf3V2QlT0KrL&sci=spotify%3Acard-config%3A78ZlEXlPSynt5SCXZo9c7E"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-2xl bg-white/85 border border-amber-200 p-5 flex items-center justify-between gap-4 hover:border-amber-400 hover:shadow-md transition"
+        >
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-amber-700 font-semibold">Playlist de José Sebastian</span>
+            <h3 class="font-serif text-2xl font-bold text-pink-950 mt-0.5">La que yo le hice 👑</h3>
+            <p class="text-xs text-pink-800/75 mt-1">Abrir en Spotify →</p>
+          </div>
+          <span class="w-12 h-12 rounded-full bg-amber-400/20 text-amber-800 flex items-center justify-center text-xl group-hover:scale-105 transition">
+            ♫
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN 7: CARTA PRINCIPAL + BOTÓN "PRESIONA CUANDO ME EXTRAÑES"
+         ===================================================================== -->
+    <section id="sec-carta" class="glass-card rounded-3xl p-6 sm:p-12 relative overflow-hidden">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-7">
+          <p class="text-xs uppercase tracking-[0.22em] text-pink-700/80 mb-1">Desde el corazón</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-pink-950">Carta para ti, princesa</h2>
+        </div>
+
+        <article class="space-y-4 font-serif text-xl sm:text-2xl text-pink-950/95 leading-relaxed">
+          <p>Mi princesa Mya,</p>
+          <p>
+            Desde que llegaste a mi vida, los días tienen un brillo distinto. Me encanta lo cariñosa, atenta y graciosa que eres, y cómo logras hacer que hasta una tarde sencilla se vuelva un recuerdo que quiero guardar para siempre.
+          </p>
+          <p>
+            Gracias por cada risa compartida, por las salidas que se sienten como película, por combinar conmigo y por hacerme sentir tan querido. No necesito grandes promesas para saber que me gusta caminar a tu lado: me ilusiona lo que ya vivimos y todo lo bonito que aún nos falta por descubrir.
+          </p>
+          <p class="italic text-pink-800 pt-2">
+            Con todo mi cariño,<br />
+            <span class="not-italic font-semibold text-pink-950">José Sebastian Díaz Álvarez</span>
+          </p>
+        </article>
+
+        <!-- Botón "Presiona cuando me extrañes" -->
+        <div class="mt-10 pt-8 border-t border-pink-200/80 text-center">
+          <button
+            type="button"
+            id="miss-btn"
+            class="miss-btn-glow px-7 py-4 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-medium text-sm sm:text-base shadow-xl hover:brightness-105 active:scale-95 transition"
+          >
+            🩷 Presiona cuando me extrañes
+          </button>
+
+          <div id="miss-box" class="hidden mt-6 rounded-2xl bg-white/90 border border-amber-300/70 p-5 sm:p-6 max-w-xl mx-auto reason-pop">
+            <p class="text-xs uppercase tracking-widest text-amber-700 font-semibold mb-2">
+              Para ti, siempre
+            </p>
+            <p class="font-serif italic text-xl sm:text-2xl text-pink-950 leading-relaxed">
+              “No importa dónde te encuentres, siempre estás en mi corazón, en mi mente y en mi alma, porque genuinamente te amo con todo mi ser.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-8 px-4 text-xs sm:text-sm text-pink-800/70">
+    Hecho con amor para <span class="font-medium text-pink-950">Mya Nicole Favela Pérez</span> · 🍵🅰️🐄
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. LLUVIA DE SÍMBOLOS (🩷, 👑, 🍓, 🌙)
+      // =====================================================================
+      const SYMBOLS = ['🩷', '👑', '🍓', '🌙'];
+      const rainLayer = document.getElementById('symbol-rain-layer');
+
+      function launchSymbolRain(count = 34) {
+        if (!rainLayer) return;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'falling-symbol';
+          el.textContent = SYMBOLS[i % SYMBOLS.length];
+          const left = Math.random() * 100;
+          const duration = 3.2 + Math.random() * 2.8;
+          const delay = Math.random() * 0.9;
+          const size = 20 + Math.random() * 18;
+          const drift = (Math.random() - 0.5) * 140;
+          const spin = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 260);
+
+          el.style.left = `${left}vw`;
+          el.style.fontSize = `${size}px`;
+          el.style.animationDuration = `${duration}s`;
+          el.style.animationDelay = `${delay}s`;
+          el.style.setProperty('--drift', `${drift}px`);
+          el.style.setProperty('--spin', `${spin}deg`);
+
+          rainLayer.appendChild(el);
+
+          setTimeout(() => {
+            el.remove();
+          }, (duration + delay + 0.3) * 1000);
+        }
+      }
+
+      // =====================================================================
+      // 2. MELODÍA AMBIENTAL SUAVE CON WEB AUDIO API (SIN ARCHIVO MP3 LOCAL)
+      // =====================================================================
+      let audioCtx = null;
+      let melodyTimer = null;
+      let isPlaying = false;
+
+      // Arpegio suave inspirado en la atmósfera melancólica/tierna de "Vámonos a Marte"
+      const NOTES = [293.66, 369.99, 440.00, 554.37, 440.00, 329.63, 392.00, 493.88];
+      let noteIdx = 0;
+
+      function playSoftNote(freq) {
+        if (!audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.4);
+        } catch (err) {
+          // Evita errores en entornos restringidos
+        }
+      }
+
+      function startMelody() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          stopMelody();
+          isPlaying = true;
+          updateAudioUI();
+          playSoftNote(NOTES[noteIdx % NOTES.length]);
+          noteIdx++;
+          melodyTimer = setInterval(() => {
+            if (!isPlaying) return;
+            playSoftNote(NOTES[noteIdx % NOTES.length]);
+            noteIdx++;
+          }, 820);
+        } catch (err) {
+          isPlaying = false;
+          updateAudioUI();
+        }
+      }
+
+      function stopMelody() {
+        if (melodyTimer) {
+          clearInterval(melodyTimer);
+          melodyTimer = null;
+        }
+        isPlaying = false;
+        updateAudioUI();
+      }
+
+      function updateAudioUI() {
+        const icon = document.getElementById('audio-icon');
+        const eq = document.getElementById('eq-indicator');
+        if (icon) icon.textContent = isPlaying ? '⏸' : '▶';
+        if (eq) eq.classList.toggle('eq-paused', !isPlaying);
+      }
+
+      // Abrir sobre
+      const envelopeCard = document.getElementById('envelope-card');
+      const envelopeWrapper = document.getElementById('envelope-wrapper');
+      const musicBanner = document.getElementById('music-banner');
+      const topNav = document.getElementById('top-nav');
+      let envelopeOpened = false;
+
+      function openEnvelope() {
+        launchSymbolRain(38);
+        if (!envelopeOpened) {
+          envelopeOpened = true;
+          envelopeCard.classList.add('envelope-open');
+          setTimeout(() => {
+            envelopeWrapper.classList.add('hidden');
+            musicBanner.classList.remove('hidden');
+            topNav.classList.remove('hidden');
+          }, 320);
+        }
+        startMelody();
+      }
+
+      envelopeCard?.addEventListener('click', openEnvelope);
+      envelopeCard?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      document.getElementById('audio-toggle-btn')?.addEventListener('click', () => {
+        if (isPlaying) stopMelody();
+        else startMelody();
+      });
+
+      document.getElementById('nav-rain-btn')?.addEventListener('click', () => {
+        launchSymbolRain(26);
+      });
+
+      // =====================================================================
+      // 3. CONTADOR DE TIEMPO EN VIVO (12 de diciembre de 2026 a las 12:12)
+      // =====================================================================
+      const startDate = new Date(2026, 11, 12, 12, 12, 0); // Mes 11 = diciembre
+
+      function updateCounter() {
+        const now = new Date();
+        let diffMs = now.getTime() - startDate.getTime();
+        const noteEl = document.getElementById('cd-note');
+
+        if (diffMs < 0) {
+          // Si el reloj del sistema está antes del 12/12/2026 12:12, muestra cuenta regresiva elegante
+          diffMs = Math.abs(diffMs);
+          if (noteEl) noteEl.textContent = 'Cuenta hacia el 12/12 a las 12:12 (hora del sistema).';
+        } else if (noteEl) {
+          noteEl.textContent = '12/12 a las 12:12 — el instante en que todo empezó.';
+        }
+
+        const totalSec = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCounter();
+      setInterval(updateCounter, 1000);
+
+      // =====================================================================
+      // 4. LÍNEA DEL TIEMPO INTERACTIVA
+      // =====================================================================
+      const TIMELINE_DATA = [
+        {
+          badge: '🐿️ 31 de octubre',
+          title: 'Fiestas de Octubre — Alvin y Brittany',
+          desc: 'Nuestra primera salida juntos, combinando ropa como Alvin y Brittany de Alvin y las ardillas. Entre luces, risas y complicidad, ese día marcó el inicio de nuestros recuerdos.'
+        },
+        {
+          badge: '🎬 15 de noviembre',
+          title: 'Cine — La venganza del charro negro',
+          desc: 'Tarde de cine de la saga de las leyendas, palomitas compartidas y ese plan tranquilo donde lo mejor no fue la pantalla, sino estar contigo.'
+        },
+        {
+          badge: '🏠 11 de diciembre',
+          title: 'Casita de jengibre juntos',
+          desc: 'Armamos nuestra casita de jengibre entre glaseado y risas, con el beso sorpresa en la mejilla que quedó atrapado en la foto.'
+        },
+        {
+          badge: '🎂 18 de diciembre',
+          title: 'Celebración de tu cumpleaños',
+          desc: 'Festejamos por adelantado tu cumpleaños (aunque cumples el 22 de diciembre) para recordarte lo valiosa y especial que eres.'
+        }
+      ];
+
+      const tlTabs = document.querySelectorAll('.tl-tab');
+      tlTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.tl);
+          const item = TIMELINE_DATA[idx];
+          if (!item) return;
+
+          tlTabs.forEach((t) => {
+            t.className = 'tl-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition border bg-white/80 text-pink-900 border-pink-200 hover:bg-pink-50';
+          });
+          tab.className = 'tl-tab px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition border bg-gradient-to-r from-pink-500 to-rose-400 text-white border-transparent shadow';
+
+          document.getElementById('tl-badge').textContent = item.badge;
+          document.getElementById('tl-title').textContent = item.title;
+          document.getElementById('tl-desc').textContent = item.desc;
+        });
+      });
+
+      // =====================================================================
+      // 5. FRASCO DE RAZONES (10 RAZONES)
+      // =====================================================================
+      const REASONS = [
+        { word: 'Cariñosa', emoji: '🩷', phrase: 'Porque cada abrazo y cada detalle tuyo hacen que todo se sienta cálido.' },
+        { word: 'Amable', emoji: '🌸', phrase: 'Por la nobleza con la que tratas al mundo y a quienes te rodean.' },
+        { word: 'Atenta', emoji: '✨', phrase: 'Porque notas los pequeños detalles que a veces otros pasan por alto.' },
+        { word: 'Hermosa', emoji: '👑', phrase: 'Por dentro y por fuera, tienes una belleza que no necesita esfuerzo.' },
+        { word: 'Graciosa', emoji: '😄', phrase: 'Porque sabes sacarme una sonrisa en segundos con cualquier ocurrencia.' },
+        { word: 'Tierna', emoji: '🍓', phrase: 'Por esa dulzura natural que hace que quiera cuidarte siempre.' },
+        { word: 'Sentimental', emoji: '🌙', phrase: 'Porque sientes profundo y amas con un corazón sincero.' },
+        { word: 'Inteligente', emoji: '💫', phrase: 'Por tu mente brillante y la forma tan única en que ves la vida.' },
+        { word: 'Deslumbrante', emoji: '💎', phrase: 'Porque llegas a un lugar y dejas tu propia luz.' },
+        { word: 'Linda', emoji: '🎀', phrase: 'Simplemente porque eres Mya, y eso ya lo dice todo.' }
+      ];
+
+      let lastReasonIdx = 0;
+      document.getElementById('jar-btn')?.addEventListener('click', () => {
+        let nextIdx = Math.floor(Math.random() * REASONS.length);
+        if (nextIdx === lastReasonIdx) nextIdx = (nextIdx + 1) % REASONS.length;
+        lastReasonIdx = nextIdx;
+
+        const r = REASONS[nextIdx];
+        const wordEl = document.getElementById('jar-word');
+        const emojiEl = document.getElementById('jar-emoji');
+        const phraseEl = document.getElementById('jar-phrase');
+
+        emojiEl.textContent = r.emoji;
+        wordEl.textContent = r.word;
+        phraseEl.textContent = r.phrase;
+
+        wordEl.classList.remove('reason-pop');
+        void wordEl.offsetWidth;
+        wordEl.classList.add('reason-pop');
+      });
+
+      // =====================================================================
+      // 6. GALERÍA POLAROID (4 FOTOS CON ILUSTRACIONES SVG Y NOTA SECRETA)
+      // =====================================================================
+      function makeSvgDataUri(title, emoji, bg1, bg2) {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="480" height="540" viewBox="0 0 480 540">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${bg1}"/>
+                <stop offset="100%" stop-color="${bg2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="480" height="540" fill="url(#g)"/>
+            <circle cx="240" cy="220" r="115" fill="rgba(255,255,255,0.45)"/>
+            <text x="240" y="255" text-anchor="middle" font-size="112">${emoji}</text>
+            <text x="240" y="425" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#5c283d">${title}</text>
+          </svg>
+        `.trim();
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      }
+
+      const POLAROIDS = [
+        {
+          date: '11 dic',
+          label: 'Casita de jengibre',
+          caption: '11 dic · Casita de jengibre',
+          note: 'Te dije que era una foto normal y al momento de tomarla te di un beso sorpresa en la mejilla. Mi foto favorita.',
+          src: makeSvgDataUri('Casita de jengibre', '🏠💋', '#fde2e8', '#f8e6c8')
+        },
+        {
+          date: '31 oct',
+          label: 'Fiestas de Octubre',
+          caption: '31 oct · Alvin y Brittany',
+          note: 'Nuestra primera salida juntos, combinados de Alvin y Brittany. Desde ahí supe que me encantaba estar contigo.',
+          src: makeSvgDataUri('Alvin & Brittany', '🐿️🩷', '#fce7f3', '#e9d5ff')
+        },
+        {
+          date: 'Hoy',
+          label: 'Fotos combinadas IG',
+          caption: 'Instagram · Combinados',
+          note: 'La primera foto que combinamos en Instagram y que hasta ahorita seguimos teniendo. Pequeño orgullo nuestro.',
+          src: makeSvgDataUri('Fotos combinadas', '📱🌙', '#eef2ff', '#fce7f3')
+        },
+        {
+          date: 'Navidad',
+          label: 'Evento de Navidad',
+          caption: 'Navidad · Snowman',
+          note: 'Cuando nos quedamos en la salida del evento de Navidad y bailamos Snowman juntos. Magia pura.',
+          src: makeSvgDataUri('Bailando Snowman', '❄️👑', '#fef3c7', '#fbcfe8')
+        }
+      ];
+
+      const grid = document.getElementById('polaroid-grid');
+      if (grid) {
+        POLAROIDS.forEach((p, i) => {
+          const scene = document.createElement('div');
+          scene.className = 'polaroid-scene h-[360px]';
+          scene.innerHTML = `
+            <div class="polaroid-card w-full h-full" role="button" tabindex="0" aria-label="Voltear Polaroid: ${p.label}">
+              <!-- Frente -->
+              <div class="polaroid-face absolute inset-0 bg-white rounded-xl p-3.5 pb-12 shadow-lg border border-pink-100 flex flex-col">
+                <div class="flex-1 rounded-lg overflow-hidden bg-pink-50">
+                  <img src="${p.src}" alt="${p.label}" class="w-full h-full object-cover" />
+                </div>
+                <p class="font-serif italic text-center text-pink-950 text-lg mt-2.5 truncate">
+                  ${p.caption}
+                </p>
+              </div>
+              <!-- Reverso -->
+              <div class="polaroid-face polaroid-back absolute inset-0 bg-gradient-to-br from-rose-50 via-white to-amber-50 rounded-xl p-5 shadow-lg border border-amber-300/70 flex flex-col justify-between text-center">
+                <span class="text-xs uppercase tracking-widest text-amber-700 font-semibold">
+                  Nota secreta #${i + 1} · ${p.date}
+                </span>
+                <p class="font-serif italic text-xl text-pink-950 leading-relaxed">
+                  “${p.note}”
+                </p>
+                <span class="text-xs text-pink-700/75">Toca para regresar 🩷</span>
+              </div>
+            </div>
+          `;
+
+          const card = scene.querySelector('.polaroid-card');
+          const toggleFlip = () => card.classList.toggle('is-flipped');
+          card.addEventListener('click', toggleFlip);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFlip();
+            }
+          });
+          grid.appendChild(scene);
+        });
+      }
+
+      // =====================================================================
+      // 7. BOTÓN "PRESIONA CUANDO ME EXTRAÑES"
+      // =====================================================================
+      const missBtn = document.getElementById('miss-btn');
+      const missBox = document.getElementById('miss-box');
+      missBtn?.addEventListener('click', () => {
+        missBox.classList.remove('hidden');
+        missBox.classList.remove('reason-pop');
+        void missBox.offsetWidth;
+        missBox.classList.add('reason-pop');
+        launchSymbolRain(16);
+      });
+    })();
+  </script>
+</body>
+</html>
